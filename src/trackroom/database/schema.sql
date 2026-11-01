@@ -20,7 +20,7 @@ CREATE TABLE Room(
     room_id INTEGER PRIMARY KEY AUTOINCREMENT,
     number INTEGER NOT NULL UNIQUE,
     capacity INTEGER NOT NULL CHECK(capacity > 0),
-    gender TEXT NOT NULL,
+    gender BOOLEAN NOT NULL,
     floor INTEGER NOT NULL,
     status BOOLEAN NOT NULL DEFAULT TRUE
 );
@@ -30,11 +30,12 @@ CREATE TABLE User(
     user_id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
     surname TEXT NOT NULL,
-    patronymic TEXT,
-    gender TEXT NOT NULL,
+    gender BOOLEAN NOT NULL,
     user_role INTEGER NOT NULL,
+    login TEXT NOT NULL,
     password_hash TEXT NOT NULL,
     inhabited BOOLEAN NOT NULL,
+    patronymic TEXT,
 
     FOREIGN KEY (user_role) REFERENCES User_role(user_role_id)
 );
@@ -61,16 +62,16 @@ CREATE TABLE User_room(
 INSERT INTO User_role(name)
 VALUES ('client'), ('admin');
 
-INSERT INTO User(name, surname, patronymic, gender, user_role, password_hash, inhabited)
-VALUES ('Alexander', 'Markov', 'Leonidovich', 'male', 2, '123456', 1),
-('Elon', 'Musk', Null, 'male', 1, 'abc123', 0),
-('Vladimir', 'Putin', 'Vladimirovich', 'male', 1, '333333', 1);
+INSERT INTO User(name, surname, gender, user_role, login, password_hash, inhabited, patronymic)
+VALUES ('Alexander', 'Markov', 1, 2, 'shashaa', '123456', 1, 'Leonidovich'),
+('Elon', 'Musk', 1, 1, 'elon123', 'abc123', 0, Null),
+('Vladimir', 'Putin', 1, 1, 'vladimir', '333333', 1, 'Vladimirovich');
 
 INSERT INTO Request(user_id, description)
 VALUES (2, 'Zaselite v vashu klassnuyu obshagu please'), (3, 'Выселяюсь');
 
 INSERT INTO Room(number, capacity, gender, floor, status)
-VALUES (1, 3, 'male', 2, 1), (2, 2, 'female', 2, 1);
+VALUES (1, 3, 1, 2, 1), (2, 2, 0, 2, 1);
 
 INSERT INTO User_room(user_id, room_id)
 VALUES (1, 1), (3, 1);
