@@ -1,14 +1,14 @@
 from src.trackroom.database.database import get_connection
 from src.trackroom.models.User_room import User_room
 
-def who_lives(room_id: int):
+def who_lives(number: int):
     conn = get_connection()
     curs = conn.cursor()
 
     curs.execute("""
         SELECT * FROM User_room
-        WHERE room_id = ?
-    """, (room_id,))
+        WHERE number = ?
+    """, (number,))
 
     rows = curs.fetchall()
     conn.close()
@@ -28,3 +28,37 @@ def where_lives(user_id):
     conn.close()
 
     return User_room(*rows) if rows else None
+
+def inhabit(user_id: int, room_id: int):
+    conn = get_connection()
+    curs = conn.cursor()
+
+    curs.execute("""
+        INSERT INTO User_room(user_id, room_id)
+        VALUES(?, ?)
+    """, (user_id, room_id))
+
+    curs.execute("""
+            UPDATE User
+            SET inhabited = 1
+            WHERE user_id = ?
+        """, (user_id,))
+    conn.commit()
+    conn.close()
+
+def evict(user_id: int):
+    conn = get_connection()
+    curs = conn.cursor()
+
+    curs.execute("""
+        DELETE FROM User_room
+        WHERE user_id = ?
+    """, (user_id,))
+
+    curs.execute("""
+        UPDATE User
+        SET inhabited = 0
+        WHERE user_id = ?
+    """, (user_id,))
+    conn.commit()
+    conn.close()

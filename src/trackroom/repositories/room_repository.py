@@ -34,7 +34,7 @@ def create(number: int, capacity: int, gender: bool, floor: int, status: bool):
     curs = conn.cursor()
 
     curs.execute("""
-        INSERT INTO Room
+        INSERT INTO Room(number, capacity, gender, floor, status)
         VALUES(?, ?, ?, ?, ?)
     """, (number, capacity, gender, floor, status))
     conn.commit()
@@ -47,6 +47,6 @@ def delete(room_id: int):
     curs.execute("""
         DELETE FROM Room
         WHERE room_id = ?
-    """, (room_id))
+    """, (room_id,))
     conn.commit()
     conn.close()

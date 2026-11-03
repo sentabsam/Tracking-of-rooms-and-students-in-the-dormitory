@@ -54,34 +54,3 @@ def get_all():
     conn.close()
 
     return [User(*r) for r in row]
-
-def populate_by_id(user_id):
-    conn = get_connection()
-    curs = conn.cursor()
-
-    curs.execute("""
-        UPDATE User
-        SET inhabited = 1
-        WHERE user_id = ?
-    """, (user_id,))
-
-    conn.commit()
-    conn.close()
-    
-    if curs.rowcount == 1: return "student populated"
-    return "failed to populate student"
-
-def evict_by_id(user_id):
-    conn = get_connection()
-    curs = conn.cursor()
-    
-    curs.execute("""
-        UPDATE User
-        SET inhabited = 0
-        WHERE user_id = ?
-    """, (user_id,))
-
-    conn.commit()
-    conn.close()
-    if curs.rowcount == 1: return "student evicted"
-    return "failed to evict student"

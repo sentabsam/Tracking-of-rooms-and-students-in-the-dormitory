@@ -5,6 +5,7 @@ from dataclasses import dataclass
 class Request:
     request_id: int
     user_id: int
+    type: bool
     description: str | None = None
     status: bool | None = 0
 

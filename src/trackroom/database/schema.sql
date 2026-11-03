@@ -31,7 +31,7 @@ CREATE TABLE User(
     name TEXT NOT NULL,
     surname TEXT NOT NULL,
     gender BOOLEAN NOT NULL,
-    user_role INTEGER NOT NULL,
+    user_role INTEGER NOT NULL UNIQUE,
     login TEXT NOT NULL,
     password_hash TEXT NOT NULL,
     inhabited BOOLEAN NOT NULL,
@@ -44,7 +44,9 @@ CREATE TABLE User(
 CREATE TABLE Request(
     request_id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL,
+    type BOOLEAN NOT NULL,
     description TEXT,
+    status INTEGER NOT NULL DEFAULT 0 CHECK(status IN (0, 1, 2)),
 
     FOREIGN KEY (user_id) REFERENCES User(user_id)
 );
@@ -67,8 +69,8 @@ VALUES ('Alexander', 'Markov', 1, 2, 'shashaa', '123456', 1, 'Leonidovich'),
 ('Elon', 'Musk', 1, 1, 'elon123', 'abc123', 0, Null),
 ('Vladimir', 'Putin', 1, 1, 'vladimir', '333333', 1, 'Vladimirovich');
 
-INSERT INTO Request(user_id, description)
-VALUES (2, 'Zaselite v vashu klassnuyu obshagu please'), (3, 'Выселяюсь');
+INSERT INTO Request(user_id, type, description, status)
+VALUES (2, 1, 'Zaselite v vashu klassnuyu obshagu please', 0), (3, 0, 'Выселяюсь', 0);
 
 INSERT INTO Room(number, capacity, gender, floor, status)
 VALUES (1, 3, 1, 2, 1), (2, 2, 0, 2, 1);

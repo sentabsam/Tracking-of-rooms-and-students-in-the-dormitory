@@ -20,7 +20,7 @@ def get_by_id(user_role_id : int):
     curs.execute("""
         SELECT * FROM User_role
         WHERE user_role_id = ?
-    """, user_role_id)
+    """, (user_role_id,))
     row = curs.fetchone()
     conn.close()
     if not row: return None
