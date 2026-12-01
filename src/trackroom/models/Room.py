@@ -10,4 +10,4 @@ class Room:
     floor: int
     status: bool
 
-    status_name: str | None = None
+    # status_name = "Full" if status == 

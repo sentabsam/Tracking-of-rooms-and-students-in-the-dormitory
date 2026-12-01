@@ -122,3 +122,17 @@ def accept(request_id: int):
     conn.commit()
     conn.close()
     return "Заявка принята"
+
+def my_req(user_id: int):
+    conn = get_connection()
+    curs = conn.cursor()
+
+    curs.execute("""
+        SELECT * FROM Request
+        WHERE user_id = ?
+    """, (user_id,))
+
+    row = curs.fetchall()
+    conn.close()
+
+    return [Request(*r) for r in row]

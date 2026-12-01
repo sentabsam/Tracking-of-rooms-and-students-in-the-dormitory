@@ -1,0 +1,32 @@
+- room_id: 1
+  number: 1
+  capacity: 3
+  gender: true
+  floor: 2
+  status: false
+  residents:
+  - user_id: 6
+    surname: Kabanin
+    name: Artyom
+    patronymic: Kabanini
+    gender: true
+    inhabited: true
+  - user_id: 1
+    surname: Markov
+    name: Alexander
+    patronymic: Leonidovich
+    gender: true
+    inhabited: true
+  - user_id: 3
+    surname: Putin
+    name: Vladimir
+    patronymic: Vladimirovich
+    gender: true
+    inhabited: true
+- room_id: 2
+  number: 2
+  capacity: 2
+  gender: false
+  floor: 2
+  status: true
+  residents: []

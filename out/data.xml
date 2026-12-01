@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rooms>
+  <room>
+    <room_id>1</room_id>
+    <number>1</number>
+    <capacity>3</capacity>
+    <gender>true</gender>
+    <floor>2</floor>
+    <status>false</status>
+    <residents>
+      <resident>
+        <user_id>6</user_id>
+        <surname>Kabanin</surname>
+        <name>Artyom</name>
+        <patronymic>Kabanini</patronymic>
+        <gender>true</gender>
+        <inhabited>true</inhabited>
+      </resident>
+      <resident>
+        <user_id>1</user_id>
+        <surname>Markov</surname>
+        <name>Alexander</name>
+        <patronymic>Leonidovich</patronymic>
+        <gender>true</gender>
+        <inhabited>true</inhabited>
+      </resident>
+      <resident>
+        <user_id>3</user_id>
+        <surname>Putin</surname>
+        <name>Vladimir</name>
+        <patronymic>Vladimirovich</patronymic>
+        <gender>true</gender>
+        <inhabited>true</inhabited>
+      </resident>
+    </residents>
+  </room>
+  <room>
+    <room_id>2</room_id>
+    <number>2</number>
+    <capacity>2</capacity>
+    <gender>false</gender>
+    <floor>2</floor>
+    <status>true</status>
+    <residents />
+  </room>
+</rooms>

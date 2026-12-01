@@ -1,14 +1,15 @@
 from src.trackroom.database.database import get_connection
 from src.trackroom.models.User_room import User_room
+from src.trackroom.models.User import User
 
-def who_lives(number: int):
+def who_lives(room_id: int):
     conn = get_connection()
     curs = conn.cursor()
 
     curs.execute("""
         SELECT * FROM User_room
-        WHERE number = ?
-    """, (number,))
+        WHERE room_id = ?
+    """, (room_id,))
 
     rows = curs.fetchall()
     conn.close()
@@ -62,3 +63,4 @@ def evict(user_id: int):
     """, (user_id,))
     conn.commit()
     conn.close()
+

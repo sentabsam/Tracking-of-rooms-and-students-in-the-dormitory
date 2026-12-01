@@ -50,3 +50,40 @@ def delete(room_id: int):
     """, (room_id,))
     conn.commit()
     conn.close()
+
+def get_by_id(room_id: int):
+    conn = get_connection()
+    curs = conn.cursor()
+
+    curs.execute("""
+        SELECT * FROM Room
+        WHERE room_id = ?
+    """, (room_id,))
+    row = curs.fetchone()
+    conn.close()
+    return Room(*row) if row else None
+
+def set_status(room_id: int):
+    conn = get_connection()
+    curs = conn.cursor()
+
+    curs.execute("""
+        UPDATE Room
+        SET status = 0
+        WHERE room_id = ?
+    """, (room_id,))
+    conn.commit()
+    conn.close()
+
+def get_by_id(room_id: int):
+    conn = get_connection()
+    curs = conn.cursor()
+
+    curs.execute("""
+        SELECT * FROM Room
+        WHERE room_id = ?
+    """, (room_id,))
+    row = curs.fetchone()
+    conn.close()
+
+    return _map(row) if row else None

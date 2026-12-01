@@ -54,3 +54,20 @@ def get_all():
     conn.close()
 
     return [User(*r) for r in row]
+
+def get_by_room(room_id: int):
+    conn = get_connection()
+    curs = conn.cursor()
+
+    curs.execute("""
+        SELECT User.*
+        FROM User
+        JOIN User_room ON User_room.user_id = User.user_id
+        WHERE User_room.room_id = ?
+        ORDER BY User.surname, User.name
+    """, (room_id,))
+
+    rows = curs.fetchall()
+    conn.close()
+
+    return [_map(r) for r in rows]

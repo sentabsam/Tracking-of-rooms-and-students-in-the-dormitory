@@ -1,0 +1,3 @@
+﻿room_id,number,capacity,gender,floor,status,residents
+1,1,3,true,2,false,6 Kabanin Artyom Kabanini true true;1 Markov Alexander Leonidovich true true;3 Putin Vladimir Vladimirovich true true
+2,2,2,false,2,true,

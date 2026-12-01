@@ -31,7 +31,7 @@ CREATE TABLE User(
     name TEXT NOT NULL,
     surname TEXT NOT NULL,
     gender BOOLEAN NOT NULL,
-    user_role INTEGER NOT NULL UNIQUE,
+    user_role INTEGER NOT NULL,
     login TEXT NOT NULL,
     password_hash TEXT NOT NULL,
     inhabited BOOLEAN NOT NULL,
@@ -78,3 +78,10 @@ VALUES (1, 3, 1, 2, 1), (2, 2, 0, 2, 1);
 INSERT INTO User_room(user_id, room_id)
 VALUES (1, 1), (3, 1);
 
+UPDATE Room
+SET status = 0
+WHERE room_id = 2
+
+UPDATE Room
+SET status = 0
+WHERE room_id = 3
