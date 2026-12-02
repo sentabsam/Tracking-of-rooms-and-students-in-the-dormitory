@@ -135,6 +135,13 @@ def request_menu():
                 print(f"{r.request_id} | User: {r.user_id} | Description: {r.description} | Status: {"Не расмотрена" if r.status == 0 else "Рассмотрена"} | Type: {"Заселение" if r.type == 1 else "Выселение"}")
 
         if choise == 3:
+            print("Доступные заявки")
+            req_new = request_service.get_new()
+            if len(req_new) == 0:
+                print("Новых заявок не найдено")
+                continue
+            for r in req_new:
+                print(f"{r.request_id} | User: {r.user_id} | Description: {r.description} | Status: {"Не расмотрена" if r.status == 0 else "Рассмотрена"} | Type: {"Заселение" if r.type == 1 else "Выселение"}")
             request_id = input ("Введите id заявки: ")
             req = request_service.get_req_by_id(request_id)
             if req.type == 1:
@@ -147,6 +154,13 @@ def request_menu():
                 print(f"Ошибка {e}")
 
         if choise == 4:
+            print("Доступные заявки")
+            req_new = request_service.get_new()
+            if len(req_new) == 0:
+                print("Новых заявок не найдено")
+                continue
+            for r in req_new:
+                print(f"{r.request_id} | User: {r.user_id} | Description: {r.description} | Status: {"Не расмотрена" if r.status == 0 else "Рассмотрена"} | Type: {"Заселение" if r.type == 1 else "Выселение"}")
             request_id = input("Введите id заявки: ")
             try:
                 request_service.decly(request_id)
@@ -192,6 +206,15 @@ def room_menu():
                 print(f"Ошибка: {e}")
 
         if choise == 3:
+            print("Доступные комнаты:")
+            rm = room_service.get_all_room()
+
+            if len(rm) == 0:
+                print("Комнат нет")
+                continue
+            for r in rm:
+                print(f"{r.room_id}: Номер: {r.number} | Вместимость: {r.capacity} | Этаж: {r.floor} | Гендер: {"М" if r.gender == 1 else "Ж"}")
+
             room_id = int(input("Введите id комнаты, которую хотите удалить: "))
             try:
                 room_service.delete(room_id)
@@ -201,6 +224,14 @@ def room_menu():
 
         if choise == 4:
             print("\n=== Создание комнаты ===")
+            print("Существующие комнаты:")
+            rm = room_service.get_all_room()
+
+            if len(rm) == 0:
+                print("Комнат нет")
+                continue
+            for r in rm:
+                print(f"{r.room_id}: Номер: {r.number} | Вместимость: {r.capacity} | Этаж: {r.floor} | Гендер: {"М" if r.gender == 1 else "Ж"}")
 
             number = int(input("Номер: "))
             capacity = int(input("Вместимость: "))
@@ -243,6 +274,13 @@ def students():
             except Exception as e:
                 print(f"Ошибка {e}")
         if choise == 3:
+            print("Студенты:")
+            users = student_service.get_all_users()
+            if len(users) == 0:
+                print("Студенты не найдены")
+            for r in users:
+                print(f"{r.user_id} | Имя: {r.name} | Фамилия: {r.surname} | Отчество: {r.patronymic} | Пол: {"М" if r.gender == 1 else "Ж"} | Заселен: {"Да" if r.inhabited == 1 else "Нет"}")
+
             user_id = int(input("Введите id студента: "))
             try:
                 student_service.evict(user_id)
